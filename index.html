@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>ITAPE WASH | Controle de Lavagem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">✦</div><div><strong>ITAPE WASH</strong><small>ESTÉTICA AUTOMOTIVA</small></div></div>
+    <nav>
+      <a class="nav-link active" href="#painel" data-page="painel"><span>▦</span> Visão geral</a>
+      <a class="nav-link" href="#servicos" data-page="servicos"><span>＋</span> Novo serviço</a>
+      <a class="nav-link" href="#historico" data-page="historico"><span>▤</span> Histórico</a>
+      <a class="nav-link" href="#relatorios" data-page="relatorios"><span>▧</span> Relatórios PDF</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Sistema funcionando localmente</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">GESTÃO DO LAVA-RÁPIDO</p><h1 id="page-title">Visão geral</h1></div>
+      <div class="today" id="today"></div>
+    </header>
+
+    <section class="page active" id="page-painel">
+      <div class="welcome">
+        <div><p class="eyebrow light">SEU NEGÓCIO, ORGANIZADO</p><h2>Controle os serviços.<br><em>Cuide de cada detalhe.</em></h2><p>Cadastre clientes, acompanhe lavagens e gere relatórios em PDF.</p>
+          <a class="btn btn-white" href="#servicos" data-page="servicos">＋ Registrar serviço</a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">🚘<span>✦</span></div>
+      </div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-icon blue">▤</div><span>Serviços cadastrados</span><strong id="stat-total">0</strong><small>Todos os registros</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><span>Concluídos</span><strong id="stat-done">0</strong><small>Serviços finalizados</small></article>
+        <article class="stat-card"><div class="stat-icon orange">◷</div><span>Em andamento</span><strong id="stat-progress">0</strong><small>Serviços em execução</small></article>
+        <article class="stat-card"><div class="stat-icon purple">R$</div><span>Faturamento registrado</span><strong id="stat-revenue">R$ 0,00</strong><small>Valor dos serviços cadastrados</small></article>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Serviços recentes</h2></div><a href="#historico" data-page="historico" class="text-link">Ver histórico →</a></div>
+      <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>VEÍCULO</th><th>SERVIÇO</th><th>PERÍODO</th><th>STATUS</th><th>VALOR</th></tr></thead><tbody id="recent-table"></tbody></table><div class="empty" id="recent-empty">Nenhum serviço cadastrado ainda. Clique em “Registrar serviço” para começar.</div></div>
+    </section>
+
+    <section class="page" id="page-servicos">
+      <div class="section-heading"><div><p class="eyebrow">CADASTRO</p><h2>Registrar serviço</h2><p class="muted">Preencha os dados do cliente, veículo e período de atendimento.</p></div></div>
+      <form id="service-form" class="form-card">
+        <div class="form-section-title"><span>01</span><div><h3>Dados do cliente</h3><p>Quem está deixando o veículo?</p></div></div>
+        <div class="form-grid">
+          <label class="wide">Nome completo *<input name="client" required placeholder="Ex.: João da Silva"></label>
+          <label>Telefone / WhatsApp<input name="phone" placeholder="(15) 99999-9999"></label>
+          <label>E-mail<input name="email" type="email" placeholder="cliente@email.com"></label>
+        </div>
+        <div class="form-section-title"><span>02</span><div><h3>Dados do veículo</h3><p>Identificação do automóvel ou motocicleta.</p></div></div>
+        <div class="form-grid">
+          <label>Tipo de veículo *<select name="vehicleType" required><option value="">Selecione</option><option>Carro</option><option>Motocicleta</option><option>Utilitário</option><option>Caminhonete</option><option>Outro</option></select></label>
+          <label>Marca / modelo *<input name="vehicle" required placeholder="Ex.: Chevrolet Onix"></label>
+          <label>Placa<input name="plate" placeholder="ABC1D23" maxlength="8"></label>
+          <label>Cor<input name="color" placeholder="Ex.: Prata"></label>
+        </div>
+        <div class="form-section-title"><span>03</span><div><h3>Detalhes do serviço</h3><p>Tipo, período e valor combinado.</p></div></div>
+        <div class="form-grid">
+          <label class="wide">Serviço realizado *<select name="service" required><option value="">Selecione o serviço</option><option>Lavagem simples</option><option>Lavagem completa</option><option>Lavagem técnica</option><option>Higienização interna</option><option>Enceramento</option><option>Polimento</option><option>Lavagem de motor</option><option>Outro</option></select></label>
+          <label>Data de entrada *<input name="startDate" type="date" required></label>
+          <label>Hora de entrada<input name="startTime" type="time"></label>
+          <label>Data de conclusão<input name="endDate" type="date"></label>
+          <label>Hora de conclusão<input name="endTime" type="time"></label>
+          <label>Valor (R$) *<input name="price" type="number" min="0" step="0.01" required placeholder="0,00"></label>
+          <label>Status<select name="status"><option>Em andamento</option><option>Concluído</option><option>Cancelado</option></select></label>
+          <label class="wide">Observações<textarea name="notes" rows="3" placeholder="Detalhes adicionais, condições do veículo ou solicitações do cliente..."></textarea></label>
+        </div>
+        <div class="form-actions"><button type="reset" class="btn btn-outline">Limpar</button><button type="submit" class="btn btn-primary">Salvar serviço <span>→</span></button></div>
+      </form>
+    </section>
+
+    <section class="page" id="page-historico">
+      <div class="section-heading"><div><p class="eyebrow">REGISTROS</p><h2>Histórico de serviços</h2><p class="muted">Consulte, filtre, edite ou exclua os atendimentos.</p></div><button class="btn btn-primary" id="new-from-history">＋ Novo serviço</button></div>
+      <div class="filters"><input id="search" placeholder="Buscar cliente, placa ou veículo..."><label>De <input type="date" id="filter-start"></label><label>Até <input type="date" id="filter-end"></label><select id="filter-status"><option value="">Todos os status</option><option>Em andamento</option><option>Concluído</option><option>Cancelado</option></select><button class="btn btn-outline" id="clear-filters">Limpar filtros</button></div>
+      <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>VEÍCULO / PLACA</th><th>SERVIÇO</th><th>ENTRADA</th><th>STATUS</th><th>VALOR</th><th>AÇÕES</th></tr></thead><tbody id="history-table"></tbody></table><div class="empty" id="history-empty">Nenhum serviço encontrado.</div></div>
+    </section>
+
+    <section class="page" id="page-relatorios">
+      <div class="section-heading"><div><p class="eyebrow">DOCUMENTOS</p><h2>Relatórios em PDF</h2><p class="muted">Gere um documento por cliente ou um relatório de serviços de um período.</p></div></div>
+      <div class="report-grid">
+        <article class="report-card"><div class="report-icon">♙</div><h3>Ficha do cliente</h3><p>Gere um PDF com os dados do cliente, veículo e detalhes de um atendimento específico.</p><label>Selecionar serviço<select id="pdf-service"><option value="">Selecione um serviço</option></select></label><button class="btn btn-primary full" id="generate-client-pdf">Gerar ficha em PDF →</button></article>
+        <article class="report-card"><div class="report-icon purple-bg">▦</div><h3>Relatório por período</h3><p>Escolha as datas para reunir os serviços realizados e o total financeiro do período.</p><div class="date-range"><label>Data inicial<input type="date" id="report-start"></label><label>Data final<input type="date" id="report-end"></label></div><button class="btn btn-primary full" id="generate-period-pdf">Gerar relatório em PDF →</button></article>
+      </div>
+      <div class="notice"><strong>ℹ️ Sobre os dados</strong><p>Os registros ficam salvos neste navegador, neste dispositivo. Exporte seus relatórios em PDF e mantenha cópias de segurança. Para compartilhar os mesmos dados entre vários aparelhos, será necessário conectar o site a um banco de dados.</p></div>
+    </section>
+    <footer>ITAPE WASH · Sistema de controle de serviços <span>Feito para simplificar sua rotina.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
