@@ -35,12 +35,10 @@
       </div>
       <div class="stats">
         <article class="stat-card"><div class="stat-icon blue">▤</div><span>Serviços cadastrados</span><strong id="stat-total">0</strong><small>Todos os registros</small></article>
-        <article class="stat-card"><div class="stat-icon green">✓</div><span>Concluídos</span><strong id="stat-done">0</strong><small>Serviços finalizados</small></article>
-        <article class="stat-card"><div class="stat-icon orange">◷</div><span>Em andamento</span><strong id="stat-progress">0</strong><small>Serviços em execução</small></article>
         <article class="stat-card"><div class="stat-icon purple">R$</div><span>Faturamento registrado</span><strong id="stat-revenue">R$ 0,00</strong><small>Valor dos serviços cadastrados</small></article>
       </div>
-      <div class="section-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Serviços recentes</h2></div><a href="#historico" data-page="historico" class="text-link">Ver histórico →</a></div>
-      <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>VEÍCULO</th><th>SERVIÇO</th><th>PERÍODO</th><th>STATUS</th><th>VALOR</th></tr></thead><tbody id="recent-table"></tbody></table><div class="empty" id="recent-empty">Nenhum serviço cadastrado ainda. Clique em “Registrar serviço” para começar.</div></div>
+      <div class="section-heading"><div></p><h2>Serviços recentes</h2></div><a href="#historico" data-page="historico" class="text-link">Ver histórico →</a></div>
+      <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>VEÍCULO</th><th>SERVIÇO</th><th>PERÍODO</th><th>VALOR</th></tr></thead><tbody id="recent-table"></tbody></table><div class="empty" id="recent-empty">Nenhum serviço cadastrado ainda. Clique em “Registrar serviço” para começar.</div></div>
     </section>
 
     <section class="page" id="page-servicos">
@@ -63,11 +61,7 @@
         <div class="form-grid">
           <label class="wide">Serviço realizado *<select name="service" required><option value="">Selecione o serviço</option><option>Lavagem simples</option><option>Lavagem completa</option><option>Lavagem técnica</option><option>Higienização interna</option><option>Enceramento</option><option>Polimento</option><option>Lavagem de motor</option><option>Outro</option></select></label>
           <label>Data de entrada *<input name="startDate" type="date" required></label>
-          <label>Hora de entrada<input name="startTime" type="time"></label>
-          <label>Data de conclusão<input name="endDate" type="date"></label>
-          <label>Hora de conclusão<input name="endTime" type="time"></label>
           <label>Valor (R$) *<input name="price" type="number" min="0" step="0.01" required placeholder="0,00"></label>
-          <label>Status<select name="status"><option>Em andamento</option><option>Concluído</option><option>Cancelado</option></select></label>
           <label class="wide">Observações<textarea name="notes" rows="3" placeholder="Detalhes adicionais, condições do veículo ou solicitações do cliente..."></textarea></label>
         </div>
         <div class="form-actions"><button type="reset" class="btn btn-outline">Limpar</button><button type="submit" class="btn btn-primary">Salvar serviço <span>→</span></button></div>
@@ -76,8 +70,8 @@
 
     <section class="page" id="page-historico">
       <div class="section-heading"><div><p class="eyebrow">REGISTROS</p><h2>Histórico de serviços</h2><p class="muted">Consulte, filtre, edite ou exclua os atendimentos.</p></div><button class="btn btn-primary" id="new-from-history">＋ Novo serviço</button></div>
-      <div class="filters"><input id="search" placeholder="Buscar cliente, placa ou veículo..."><label>De <input type="date" id="filter-start"></label><label>Até <input type="date" id="filter-end"></label><select id="filter-status"><option value="">Todos os status</option><option>Em andamento</option><option>Concluído</option><option>Cancelado</option></select><button class="btn btn-outline" id="clear-filters">Limpar filtros</button></div>
-      <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>VEÍCULO / PLACA</th><th>SERVIÇO</th><th>ENTRADA</th><th>STATUS</th><th>VALOR</th><th>AÇÕES</th></tr></thead><tbody id="history-table"></tbody></table><div class="empty" id="history-empty">Nenhum serviço encontrado.</div></div>
+      <div class="filters"><input id="search" placeholder="Buscar cliente, placa ou veículo..."><label>De <input type="date" id="filter-start"></label><label>Até <input type="date" id="filter-end"></label><button class="btn btn-outline" id="clear-filters">Limpar filtros</button></div>
+      <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>VEÍCULO / PLACA</th><th>SERVIÇO</th><th>ENTRADA</th><th>VALOR</th><th>AÇÕES</th></tr></thead><tbody id="history-table"></tbody></table><div class="empty" id="history-empty">Nenhum serviço encontrado.</div></div>
     </section>
 
     <section class="page" id="page-relatorios">

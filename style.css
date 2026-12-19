@@ -206,7 +206,7 @@ body {
 }
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px;
   margin: 20px 0 31px;
 }
@@ -229,14 +229,6 @@ body {
 .blue {
   background: #f5efdf;
   color: #967326;
-}
-.green {
-  background: #e5f8ef;
-  color: #20a46a;
-}
-.orange {
-  background: #fff3e5;
-  color: #e68b28;
 }
 .purple {
   background: #f5efdf;
@@ -305,25 +297,6 @@ td {
 }
 td strong {
   color: #202d41;
-}
-.pill {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
-}
-.pill.done {
-  background: #e6f8ef;
-  color: #15945b;
-}
-.pill.progress {
-  background: #fff3df;
-  color: #bd7a19;
-}
-.pill.cancel {
-  background: #ffebeb;
-  color: #d34b4b;
 }
 .empty {
   padding: 28px;
