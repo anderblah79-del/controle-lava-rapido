@@ -30,9 +30,10 @@ function esc(v = "") {
 }
 function toast(msg) {
   const el = $("toast");
+  clearTimeout(el.toastTimer);
   el.textContent = msg;
   el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 2600);
+  el.toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 function row(s, history = false) {
   return history

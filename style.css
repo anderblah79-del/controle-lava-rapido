@@ -510,22 +510,28 @@ footer {
 }
 .toast {
   position: fixed;
-  right: 25px;
-  bottom: 25px;
+  top: 22px;
+  left: 50%;
   background: #17263b;
   color: white;
-  padding: 13px 18px;
-  border-radius: 9px;
-  box-shadow: 0 8px 25px #10182730;
+  min-width: 280px;
+  max-width: calc(100vw - 40px);
+  padding: 15px 22px;
+  border: 1px solid #c9a84a;
+  border-radius: 12px;
+  box-shadow: 0 14px 38px rgba(16, 24, 39, 0.35);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
   opacity: 0;
-  transform: translateY(10px);
-  transition: 0.25s;
+  transform: translate(-50%, -18px) scale(0.96);
+  transition: opacity 0.25s ease, transform 0.25s ease;
   pointer-events: none;
-  z-index: 20;
+  z-index: 9999;
 }
 .toast.show {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, 0) scale(1);
 }
 @media (max-width: 1000px) {
   .main {
@@ -540,6 +546,11 @@ footer {
   }
 }
 @media (max-width: 700px) {
+  .toast {
+    top: 12px;
+    min-width: 0;
+    width: calc(100vw - 28px);
+  }
   .sidebar {
     position: static;
     width: auto;
